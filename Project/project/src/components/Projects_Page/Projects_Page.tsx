@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import "./Projects_Page.css";
 import ImageProjectKitchen from "../../image/ImageProjectKitchen.png";
+import ImageProjectApartmentRenovation from "../../image/ImageProjectApartmentRenovation.png";
+import ImageProjectKidsRoom from "../../image/ImageProjectKidsRoom.png";
+import ImageProjectCoveredBalcony from "../../image/ImageProjectCoveredBalcony.png";
+import ImageProjectFloatingCeiling from "../../image/ImageProjectFloatingCeiling.png";
+import ImageProjectSmartLighting from "../../image/ImageProjectSmartLighting.png";
 import GlobalMenu from "../GlobalMenu/GlobalMenu";
 
 function Projects_Page() {
@@ -11,13 +16,15 @@ function Projects_Page() {
       id: 1,
       title: "שיפוץ דירה מלא - תל אביב",
       category: "renovation",
-      description: "שיפוץ מלא של דירת 4 חדרים כולל עבודות גבס, חשמל וצביעה"
+      description: "שיפוץ מלא של דירת 4 חדרים כולל עבודות גבס, חשמל וצביעה",
+      image: ImageProjectApartmentRenovation
     },
     {
       id: 2,
       title: "תקרה צפה מעוצבת",
       category: "gypsum",
-      description: "תקרה צפה עם תאורה נסתרת בסלון מודרני"
+      description: "תקרה צפה עם תאורה נסתרת בסלון מודרני",
+      image: ImageProjectFloatingCeiling
     },
     {
       id: 3,
@@ -30,19 +37,22 @@ function Projects_Page() {
       id: 4,
       title: "חדר ילדים מעוצב",
       category: "paint",
-      description: "צביעה אומנותית ועיצוב חדר ילדים"
+      description: "צביעה אומנותית ועיצוב חדר ילדים",
+      image: ImageProjectKidsRoom
     },
     {
       id: 5,
       title: "תאורה חכמה",
       category: "electric",
-      description: "מערכת חשמל ותאורה חכמה לכל הבית"
+      description: "מערכת חשמל ותאורה חכמה לכל הבית",
+      image: ImageProjectSmartLighting
     },
     {
       id: 6,
       title: "מרפסת מקורה",
       category: "construction",
-      description: "הרחבת מרפסת וקירוי בבנייה קלה"
+      description: "הרחבת מרפסת וקירוי בבנייה קלה",
+      image: ImageProjectCoveredBalcony
     }
   ];
 

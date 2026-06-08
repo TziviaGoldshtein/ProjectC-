@@ -6,6 +6,7 @@ import ImageAboutToHome from "../../image/IamgeAbutToHomePage.png";
 import ImageTestimonialsToHome from "../../image/ImageTestimonialsToHomePage.png";
 import ImageProjectToHome from "../../image/ImageProjectToHomePage.png";
 import ImageContactToHome from "../../image/ImageContactToHomePage.png";
+import ImageRatingToHome from "../../image/ImageRatingToHomePage.png";
 import GlobalMenu from "../GlobalMenu/GlobalMenu";
 
 function Home_Page() {
@@ -39,17 +40,22 @@ function Home_Page() {
       description: "נשמח לשמוע מכם - צרו איתנו קשר היום",
       image: ImageContactToHome,
       path: "/Contact_Page"
-    }
+    },
+  {
+    id: 5,
+    title: "דרג אותנו",
+    description: "תנו לנו ציון והמלצה כדי שנוכל להשתפר",
+    image: ImageRatingToHome, 
+    path: "/Rating_Page"
+  }
   ];
 
   return (
     <div className="Home_Page">
       <GlobalMenu />
 
-      <section 
-        className="hero-section" 
-        style={{ backgroundImage: `url(${ImageHomePage})` }}
-      >
+      <section className="hero-section">
+        <img src={ImageHomePage} alt="hero" className="hero-bg" />
         <div className="hero-content">
           <h1>למעלה מ-10 שנים שהופכים חלומות למציאות – כל עבודות הבנייה והשיפוצים בסטנדרט הגבוה ביותר</h1>
         </div>

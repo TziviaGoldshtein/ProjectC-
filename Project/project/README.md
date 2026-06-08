@@ -1,46 +1,531 @@
-# Getting Started with Create React App
+# 🎨 אתר שירותי בנייה ושיפוצים
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+אתר מלא לעסק של בנייה ושיפוצים, הכולל חלק ציבורי ללקוחות, פאנל ניהול למנהל, ופאנל אישי לעובדים.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📋 תוכן עניינים
 
-### `npm start`
+1. [מה האתר הזה?](#מה-האתר-הזה)
+2. [טכנולוגיות](#טכנולוגיות)
+3. [הרצת הפרויקט](#הרצת-הפרויקט)
+4. [מבנה הקבצים](#מבנה-הקבצים)
+5. [איך עובד מנגנון ההתחברות](#איך-עובד-מנגנון-ההתחברות)
+6. [כל הדפים בפירוט](#כל-הדפים-בפירוט)
+7. [כל קריאות ה-API לבאקנד](#כל-קריאות-ה-api-לבאקנד)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## מה האתר הזה?
 
-### `npm test`
+אתר לעסק של בנייה ושיפוצים עם שלושה סוגי משתמשים:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| סוג משתמש | מה הוא רואה |
+|-----------|-------------|
+| **לקוח רגיל** | דפי תדמית — אודות, פרויקטים, המלצות, צור קשר |
+| **עובד** | פאנל אישי — העבודות המשובצות לו, עריכת פרטי התחברות |
+| **מנהל** | פאנל ניהול מלא — עובדים, עבודות, חיפושים, הוספות, פיטורין |
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## טכנולוגיות
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **React** + **TypeScript** — הפרונטאנד (צד הלקוח)
+- **React Router** — ניווט בין דפים ללא טעינה מחדש
+- **Context API** — ניהול מצב ההתחברות בכל האתר
+- **localStorage** — שמירת פרטי ההתחברות גם אחרי רענון דף
+- **fetch API** — קריאות HTTP לבאקנד (C#)
+- **CSS** — עיצוב ידני לכל דף בנפרד
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## הרצת הפרויקט
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+# כניסה לתיקיית הפרויקט
+cd project
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# התקנת תלויות
+npm install
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+# הפעלת שרת הפיתוח
+npm start
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+האתר יעלה בכתובת: `http://localhost:3000`
 
-## Learn More
+> **חשוב:** האתר מחובר לבאקנד (C#) שחייב לרוץ במקביל.
+> - כתובת הבאקנד לאימות: `https://localhost:7000`
+> - כתובת הבאקנד לנתונים: `http://localhost:5056`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## מבנה הקבצים
+
+```
+src/
+├── context/
+│   └── AuthContext.tsx          ← ניהול מצב התחברות לכל האתר
+├── components/
+│   ├── GlobalMenu/              ← תפריט ניווט צדדי
+│   ├── Enter_Page/              ← דף כניסה ראשי (מסך פתיחה)
+│   ├── Home_Page/               ← דף הבית
+│   ├── About_Page/              ← דף אודות
+│   ├── Projects_Page/           ← גלריית פרויקטים
+│   ├── Recommendations_Page/    ← דף המלצות
+│   ├── Rating_Page/             ← דף דירוג
+│   ├── Contact_Page/            ← דף צור קשר
+│   ├── Log_In/                  ← דף התחברות
+│   ├── Admin_Dashboard/         ← דשבורד מנהל
+│   ├── Admin_Jobs/              ← ניהול עבודות (מנהל)
+│   ├── Admin_Workers/           ← ניהול עובדים (מנהל)
+│   ├── Admin_Account/           ← עריכת חשבון מנהל
+│   ├── Worker_Dashboard/        ← דשבורד עובד
+│   ├── Worker_Jobs/             ← עבודות העובד
+│   └── Worker_Account/          ← עריכת חשבון עובד
+├── image/                       ← כל תמונות האתר
+├── App.tsx                      ← הגדרת כל הנתיבים (routes)
+└── index.tsx                    ← נקודת הכניסה לאפליקציה
+```
+
+---
+
+## איך עובד מנגנון ההתחברות
+
+זה החלק הכי חשוב להבנה — כל האתר מסתמך עליו.
+
+### הקובץ: `src/context/AuthContext.tsx`
+
+זהו "מוח" ההתחברות של האתר. הוא שומר בזיכרון:
+- `isAdmin` — האם המשתמש הנוכחי הוא מנהל (true/false)
+- `isWorker` — האם המשתמש הנוכחי הוא עובד (true/false)
+- `userRole` — התפקיד המדויק: `"admin"` / `"worker"` / `"customer"` / `null`
+- `workerId` — המספר הייחודי של העובד במסד הנתונים (רלוונטי רק לעובדים)
+
+### תהליך ההתחברות צעד אחר צעד:
+
+```
+1. המשתמש מזין שם משתמש + סיסמא בדף Log_In
+           ↓
+2. הפרונטאנד שולח POST לבאקנד:
+   POST https://localhost:7000/api/auth/login
+   { "username": "...", "password": "..." }
+           ↓
+3. הבאקנד בודק את הפרטים מול מסד הנתונים
+           ↓
+4. הבאקנד מחזיר:
+   - אם מנהל:  { "role": "admin" }
+   - אם עובד:  { "role": "worker", "id": 5 }
+   - אם לקוח:  { "role": "customer" }
+   - אם שגוי:  סטטוס 401 (Unauthorized)
+           ↓
+5. הפרונטאנד מנתב לדף המתאים:
+   - מנהל  → /admin
+   - עובד  → /worker
+   - לקוח  → /Home_Page
+   - שגוי  → מציג הודעת שגיאה
+```
+
+### שמירת ההתחברות (localStorage):
+
+כאשר המשתמש מתחבר, הנתונים נשמרים ב-`localStorage` של הדפדפן. כך גם אחרי רענון הדף — המשתמש נשאר מחובר. בעת התנתקות, כל הנתונים נמחקים.
+
+### הגנה על דפים פרטיים:
+
+בקובץ `App.tsx` מוגדרים שני "שומרים":
+- `AdminRoute` — בודק `isAdmin`. אם לא מנהל, מפנה לדף התחברות.
+- `WorkerRoute` — בודק `isWorker`. אם לא עובד, מפנה לדף התחברות.
+
+כך אף אחד לא יכול להגיע לדפי המנהל או העובד בלי להתחבר קודם.
+
+---
+
+## כל הדפים בפירוט
+
+---
+
+### 🚪 דף כניסה ראשי — `Enter_Page` (`/`)
+
+**מה הוא עושה:**
+המסך הראשון שרואים כשנכנסים לאתר. מציג תמונת רקע עם הלוגו, כותרת שיווקית, ותיאור קצר של העסק. יש כפתור אחד — "כניסה לאתר" — שמעביר לדף הבית.
+
+**קוד מרכזי:**
+```tsx
+<button onClick={() => navigate("/Home_Page")}>כניסה לאתר</button>
+```
+
+---
+
+### 🏠 דף הבית — `Home_Page` (`/Home_Page`)
+
+**מה הוא עושה:**
+הדף הראשי של האתר לאחר הכניסה. מורכב משני חלקים:
+1. **Hero Section** — תמונת רקע מלאה עם כותרת ואנימציית "גלול למטה"
+2. **רשת כרטיסים** — 4 כרטיסים לחיצים שמנווטים לדפים אחרים
+
+**הכרטיסים:**
+| כרטיס | מנווט ל |
+|-------|---------|
+| אודות | `/About_Page` |
+| הפרויקטים שלנו | `/Projects_Page` |
+| המלצות חמות | `/Recommendations_Page` |
+| צור קשר | `/Contact_Page` |
+
+**כל כרטיס** מציג תמונה, כותרת, תיאור קצר, ואפקט hover (הגבהה + צל).
+
+---
+
+### ℹ️ דף אודות — `About_Page` (`/About_Page`)
+
+**מה הוא עושה:**
+מציג מידע על העסק בצורה מרתקת ומקצועית:
+- סיפור העסק + תמונה
+- 4 תחומי התמחות עם אייקונים: גבס, בנייה, חשמל, צביעה
+- 3 ערכים מקצועיים: עמידה בזמנים, שקיפות, סדר וניקיון
+- כפתור CTA בתחתית שמנווט לדף צור קשר
+
+---
+
+### 🏗️ דף פרויקטים — `Projects_Page` (`/Projects_Page`)
+
+**מה הוא עושה:**
+גלריית פרויקטים עם מערכת סינון לפי קטגוריה.
+
+**קטגוריות:**
+- הכל / שיפוצים / גבס / חשמל / צביעה / בנייה קלה
+
+**איך זה עובד:**
+כל לחיצה על כפתור קטגוריה מסנן את רשימת הפרויקטים ומציג רק את הרלוונטיים. אם לפרויקט יש תמונה — מציג אותה. אם לא — מציג פלייסהולדר "🔨 בבנייה".
+
+---
+
+### ⭐ דף המלצות — `Recommendations_Page` (`/Recommendations_Page`)
+
+**מה הוא עושה:**
+מציג רשת של כרטיסי המלצה מלקוחות אמיתיים. כל כרטיס מכיל:
+- שם הלקוח ואזור מגורים
+- סוג הפרויקט שבוצע
+- ציטוט ישיר מהלקוח
+- דירוג כוכבים (1-5)
+
+המלצות אלו כתובות ישירות בקוד. בעתיד אפשר לחבר לבאקנד שיטען אותן מהדאטאבייס.
+
+---
+
+### ⭐ דף דירוג — `Rating_Page` (`/Rating_Page`)
+
+**מה הוא עושה:**
+מאפשר ללקוחות שעבדו עם העסק להשאיר חוות דעת ודירוג.
+
+**שדות הטופס:**
+- בחירת כוכבים אינטראקטיבית (1-5) עם hover effect
+- שם מלא
+- סוג הפרויקט
+- טקסט ההמלצה
+
+**מה קורה בשליחה:**
+כרגע שומר בקונסול ומציג הודעת תודה. לאחר מכן מנווט לדף ההמלצות.
+
+> **הערה:** דף זה עדיין לא מחובר לבאקנד — הנתונים לא נשמרים ב-DB.
+
+---
+
+### 📞 דף צור קשר — `Contact_Page` (`/Contact_Page`)
+
+**מה הוא עושה:**
+מאפשר ללקוחות פוטנציאליים לפנות לעסק ולבקש הצעת מחיר.
+
+**שדות הטופס:**
+- שם פרטי + שם משפחה
+- דרך תקשורת מועדפת: טלפון / וואטסאפ / אימייל
+- מספר טלפון (חובה אם נבחר טלפון/וואטסאפ)
+- אימייל (חובה אם נבחר אימייל)
+- תיאור הפנייה
+
+**ולידציות (בדיקות תקינות):**
+- שם פרטי ומשפחה — לפחות 2 אותיות כל אחד
+- תיאור פנייה — לפחות 10 תווים
+- מספר טלפון — חייב להתחיל ב-05 ולהיות בפורמט ישראלי תקין
+- אימייל — חייב להיות בפורמט `...@gmail.com`
+
+**מה קורה בשליחה (2 דברים):**
+1. שולח את הנתונים לבאקנד: `POST http://localhost:5056/api/products/jobs`
+2. פותח WhatsApp עם הודעה מוכנה למנהל העסק
+
+---
+
+### 🔐 דף התחברות — `Log_In` (`/Log_In`)
+
+**מה הוא עושה:**
+דף התחברות אחיד לכולם — מנהל, עובדים ולקוחות.
+
+**שדות:**
+- שם משתמש
+- סיסמא
+
+**תהליך:**
+1. המשתמש מזין פרטים ולוחץ "התחבר"
+2. הפרונטאנד שולח את הפרטים לבאקנד
+3. הבאקנד מחזיר את התפקיד
+4. הפרונטאנד מנווט לדף המתאים לתפקיד
+
+**אין** אפשרות לבחור תפקיד ידנית — זה נקבע אוטומטית על ידי הבאקנד לפי שם המשתמש והסיסמא.
+
+---
+
+---
+
+## 🔑 דפי מנהל (מוגנים)
+
+דפים אלו נגישים **רק** למשתמש עם תפקיד `admin`. כל ניסיון גישה ישירה ללא התחברות יפנה אוטומטית לדף ההתחברות.
+
+---
+
+### 📊 דשבורד מנהל — `Admin_Dashboard` (`/admin`)
+
+**מה הוא עושה:**
+מסך הבית של פאנל הניהול. מציג 3 כרטיסים גדולים לניווט:
+- 🔨 **עבודות** — כל ניהול העבודות
+- 👷 **עובדים** — כל ניהול העובדים
+- ⚙️ **עריכת חשבון** — שינוי פרטי ההתחברות של המנהל
+
+כפתור "התנתק" בפינה — מנקה את נתוני ההתחברות ומחזיר לדף הפתיחה.
+
+---
+
+### 👷 ניהול עובדים — `Admin_Workers` (`/admin/workers`)
+
+**מה הוא עושה:**
+דף מרכזי לניהול כל העובדים. מחולק ל-3 אזורים:
+
+#### אזור 1 — חיפוש עובד לפי טלפון
+המנהל מזין מספר טלפון ולוחץ "חפש". הפרונטאנד שולח בקשה לבאקנד:
+```
+GET http://localhost:5056/api/products/workers/by-phone/{phone}
+```
+הבאקנד מחזיר את פרטי העובד, והפרונטאנד מציג:
+- שם, תפקיד, טלפון, אימייל
+- כפתור **"פטר עובד 🔴"** — לחיצה שולחת בקשת מחיקה לבאקנד
+
+#### אזור 2 — כל העובדים
+טוען אוטומטית בכניסה לדף את כל רשימת העובדים:
+```
+GET http://localhost:5056/api/products/workers
+```
+מציג כרטיס לכל עובד עם פרטיו + כפתור פיטורין.
+
+#### אזור 3 — הוספת עובד חדש
+טופס עם השדות:
+- שם מלא, תפקיד
+- טלפון, אימייל
+- שם משתמש (לכניסה למערכת), סיסמא ראשונית
+
+בשליחה:
+```
+POST http://localhost:5056/api/products/workers
+{ name, role, phone, email, username, password }
+```
+
+---
+
+### 🔨 ניהול עבודות — `Admin_Jobs` (`/admin/jobs`)
+
+**מה הוא עושה:**
+הדף הכי עשיר בפונקציות. מחולק ל-5 אזורים:
+
+#### אזור 1 — צפייה בעבודות לפי תאריך
+שתי אפשרויות שליפה:
+- **"שבוע קרוב"** — שולף עבודות ל-7 ימים הקרובים
+- **טווח תאריכים** — בחירת מ/עד ושליפה ממוקדת
+
+הטבלה מציגה: לקוח, טלפון, תיאור, תאריך, שעת הגעה, שעת סיום, סכום, סטטוס.
+
+#### אזור 2 — ניהול עובדים בעבודה
+לכל שורה בטבלה יש כפתור **"ניהול עובדים"**. לחיצה עליו פותחת פאנל המציג:
+- רשימת עובדים המשובצים לאותה עבודה + כפתור "הסר" לכל עובד
+- שדה להוספת עובד חדש לעבודה לפי מספר טלפון
+
+**הוספת עובד לעבודה:**
+```
+POST http://localhost:5056/api/products/jobs/{jobId}/workers
+{ phone: "..." }
+```
+
+**הסרת עובד מעבודה:**
+```
+DELETE http://localhost:5056/api/products/jobs/{jobId}/workers/{workerId}
+```
+
+#### אזור 3 — הוספת עבודה חדשה
+טופס מלא עם:
+- שם לקוח + טלפון
+- תיאור העבודה + סכום
+- תאריך + שעת הגעה + שעת סיום משוערת
+
+```
+POST http://localhost:5056/api/products/jobs
+{ clientName, phone, description, amount, date, arrivalTime, endTime }
+```
+
+#### אזור 4 — חיפוש לקוח לפי טלפון
+המנהל מזין מספר טלפון, הבאקנד מחזיר פרטי לקוח:
+```
+GET http://localhost:5056/api/products/clients/by-phone/{phone}
+```
+מציג: שם, טלפון, אימייל, כתובת.
+
+#### אזור 5 — כל עבודות עובד לפי טלפון
+הזנת טלפון עובד → שליפת כל העבודות שלו:
+```
+GET http://localhost:5056/api/products/workers/by-phone/{phone}/jobs
+```
+
+---
+
+### ⚙️ עריכת חשבון מנהל — `Admin_Account` (`/admin/account`)
+
+**מה הוא עושה:**
+מאפשר למנהל לשנות את שם המשתמש ו/או הסיסמא שלו.
+
+**שדות:**
+- שם משתמש חדש (אופציונלי)
+- סיסמא ישנה (חובה לאימות)
+- סיסמא חדשה (אופציונלי)
+
+**קריאה לבאקנד:**
+```
+PUT https://localhost:7000/api/auth/update
+{ username, oldPassword, newPassword }
+```
+
+---
+
+---
+
+## 👷 דפי עובד (מוגנים)
+
+דפים אלו נגישים **רק** למשתמש עם תפקיד `worker`. מנגנון ההגנה זהה לדפי המנהל.
+
+---
+
+### 📊 דשבורד עובד — `Worker_Dashboard` (`/worker`)
+
+**מה הוא עושה:**
+מסך הבית האישי של העובד. מציג 2 כרטיסים:
+- 🔨 **העבודות שלי** — צפייה בעבודות המשובצות
+- ⚙️ **עריכת חשבון** — שינוי פרטי כניסה
+
+כפתור "התנתק" מנקה את ההתחברות ומחזיר לדף הפתיחה.
+
+---
+
+### 🔨 עבודות העובד — `Worker_Jobs` (`/worker/jobs`)
+
+**מה הוא עושה:**
+מציג לעובד **רק את העבודות שמשובצות לו** — לא את כל העבודות במערכת.
+
+**איך זה עובד:**
+הפרונטאנד יודע מי העובד המחובר בגלל ה-`workerId` השמור ב-`AuthContext`. כל קריאה לבאקנד כוללת את ה-ID הזה.
+
+**שתי אפשרויות:**
+- **"עבודות לשבוע הקרוב"** — לוחץ ומקבל את העבודות ל-7 ימים הקרובים
+  ```
+  GET https://localhost:7000/api/workers/{workerId}/jobs/this-week
+  ```
+- **טווח תאריכים** — בחירת מ/עד
+  ```
+  GET https://localhost:7000/api/workers/{workerId}/jobs?from=...&to=...
+  ```
+
+הטבלה מציגה: שם לקוח, טלפון, תיאור, תאריך, סטטוס.
+
+---
+
+### ⚙️ עריכת חשבון עובד — `Worker_Account` (`/worker/account`)
+
+**מה הוא עושה:**
+מאפשר לעובד לשנות את שם המשתמש ו/או הסיסמא שלו.
+
+**שדות:**
+- שם משתמש חדש
+- סיסמא ישנה (לאימות)
+- סיסמא חדשה
+
+**קריאה לבאקנד:**
+```
+PUT https://localhost:7000/api/workers/{workerId}/account
+{ username, oldPassword, newPassword }
+```
+
+---
+
+---
+
+## 🧭 תפריט ניווט — `GlobalMenu`
+
+תפריט צדדי שקיים **בכל דף** באתר. נפתח על ידי לחיצה על ☰.
+
+**קישורים לכולם:**
+- דף הבית, אודות, פרויקטים, המלצות, דרג אותנו, צור קשר, התחברות
+
+**קישורים נוספים למנהל בלבד** (מוצגים רק כשמחובר כמנהל):
+- פאנל ניהול, עבודות, עובדים, עריכת חשבון, כפתור התנתקות
+
+---
+
+## כל קריאות ה-API לבאקנד
+
+### אימות (`https://localhost:7000`)
+| פעולה | Method | Endpoint | Body |
+|-------|--------|----------|------|
+| התחברות | POST | `/api/auth/login` | `{ username, password }` |
+| עדכון חשבון מנהל | PUT | `/api/auth/update` | `{ username, oldPassword, newPassword }` |
+| עדכון חשבון עובד | PUT | `/api/workers/{id}/account` | `{ username, oldPassword, newPassword }` |
+| עבודות עובד לפי שבוע | GET | `/api/workers/{id}/jobs/this-week` | — |
+| עבודות עובד לפי תאריך | GET | `/api/workers/{id}/jobs?from=&to=` | — |
+
+### נתונים (`http://localhost:5056`)
+| פעולה | Method | Endpoint | Body |
+|-------|--------|----------|------|
+| כל העובדים | GET | `/api/products/workers` | — |
+| עובד לפי טלפון | GET | `/api/products/workers/by-phone/{phone}` | — |
+| הוספת עובד | POST | `/api/products/workers` | `{ name, role, phone, email, username, password }` |
+| פיטורין עובד | DELETE | `/api/products/workers/{id}` | — |
+| עבודות עובד לפי טלפון | GET | `/api/products/workers/by-phone/{phone}/jobs` | — |
+| עבודות לפי תאריך | GET | `/api/products/jobs?from=&to=` | — |
+| עבודות שבוע קרוב | GET | `/api/products/jobs/this-week` | — |
+| הוספת עבודה | POST | `/api/products/jobs` | `{ clientName, phone, description, date, arrivalTime, endTime, amount }` |
+| עובדי עבודה | GET | `/api/products/jobs/{id}/workers` | — |
+| הוספת עובד לעבודה | POST | `/api/products/jobs/{id}/workers` | `{ phone }` |
+| הסרת עובד מעבודה | DELETE | `/api/products/jobs/{id}/workers/{workerId}` | — |
+| לקוח לפי טלפון | GET | `/api/products/clients/by-phone/{phone}` | — |
+| שמירת פנייה מטופס | POST | `/api/products/jobs` | `{ Name, Phone, Email, Message, AddressId }` |
+
+---
+
+## תרשים זרימה — ניווט באתר
+
+```
+כניסה לאתר (/)
+      ↓
+  דף הבית (/Home_Page)
+      ↓
+  ┌───────────────────────────────────────┐
+  │                                       │
+אודות      פרויקטים   המלצות   צור קשר   התחברות
+  │                                          ↓
+  └──────────────────────────         בדיקה בבאקנד
+                                            ↓
+                              ┌─────────────┼─────────────┐
+                           מנהל          עובד          לקוח
+                              ↓             ↓              ↓
+                         /admin        /worker        /Home_Page
+                              │             │
+                    ┌─────────┤     ┌───────┤
+                    │         │     │       │
+                 עבודות   עובדים  עבודות  חשבון
+```
+
+---
+
+*פרויקט גמר — מערכת ניהול לעסק שיפוצים ובנייה*

@@ -3,6 +3,8 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
   padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .rating-hero {
@@ -31,9 +33,10 @@
 
 .rating-form-container {
   max-width: 750px;
+  width: 100%;
   margin: 0 auto;
   background: white;
-  padding: 40px 50px;
+  padding: 30px 30px;
   border-radius: 15px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
   box-sizing: border-box;
@@ -51,10 +54,10 @@
 
 .rating-stars-section {
   text-align: center;
-  padding: 35px 40px;
+  padding: 24px 20px;
   background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 20%);
   border-radius: 12px;
-  margin: 30px 0;
+  margin: 10px 0;
 }
 
 .rating-stars-section h2 {
@@ -226,55 +229,57 @@
   flex: 1;
 }
 
-@media (max-width: 968px) {
+@media (max-width: 600px) {
   .rating-hero h1 {
-    font-size: 2.5rem;
+    font-size: 1.4rem;
   }
 
   .rating-hero p {
-    font-size: 1.2rem;
+    font-size: 0.95rem;
   }
 
   .rating-content {
-    padding: 30px 15px 60px;
+    padding: 20px 12px 40px;
   }
 
   .rating-form-container {
-    padding: 40px 25px;
+    padding: 20px 16px;
   }
 
   .rating-stars-section {
-    padding: 40px 20px;
-  }
-
-  .stars-display {
-    gap: 15px;
+    padding: 20px 10px;
   }
 
   .star {
-    font-size: 4rem;
+    font-size: 2rem;
+  }
+
+  .stars-display {
+    gap: 8px;
   }
 
   .rating-stars-section h2 {
-    font-size: 1.8rem;
+    font-size: 1.1rem;
   }
 
   .rating-text {
-    font-size: 1.6rem;
+    font-size: 1rem;
   }
 
   .form-group label {
-    font-size: 1.2rem;
+    font-size: 0.95rem;
   }
 
   .form-group input,
   .form-group textarea {
-    padding: 16px 18px;
-    font-size: 1.1rem;
+    padding: 10px 12px;
+    font-size: 0.95rem;
   }
 
   .submit-rating-button {
-    padding: 18px;
-    font-size: 1.4rem;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    font-size: 0.95rem;
   }
 }
