@@ -1,0 +1,77 @@
+.admin-dashboard {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f0eb 0%, #e8ddd0 100%);
+  font-family: 'Segoe UI', sans-serif;
+  direction: rtl;
+  padding: 40px 30px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.admin-header h1 {
+  font-size: 32px;
+  color: #2c2c2c;
+  margin: 0;
+}
+
+.logout-btn {
+  padding: 10px 24px;
+  background: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: #a93226;
+}
+
+.admin-cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.admin-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px 30px;
+  width: 240px;
+  text-align: center;
+  text-decoration: none;
+  color: #2c2c2c;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.admin-card h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.admin-card p {
+  font-size: 14px;
+  color: #888;
+  margin: 0;
+}
